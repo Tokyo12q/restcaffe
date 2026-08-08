@@ -1,0 +1,8 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # If dist directory exists and request is not for dist/, redirect to dist/
+  RewriteCond %{REQUEST_URI} !^/restcaffe/dist/
+  RewriteCond %{DOCUMENT_ROOT}/restcaffe/dist/index.html -f
+  RewriteRule ^(.*)$ dist/$1 [L]
+</IfModule>
